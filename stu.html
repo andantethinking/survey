@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI활용 관심분야 수요조사 | 경운대학교</title>
+<meta property="og:title" content="AI활용 관심분야 수요조사 | 경운대학교">
+<meta property="og:description" content="경운대학교 문제해결형 부트캠프에서 진행하는 수요조사입니다. 약 2~3분이면 됩니다.">
+<base target="_top">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#101828;--sub:#4b5768;--line:#d9e0ea;--bg:#f3f6fb;--card:#fff;--accent:#1d4ed8;--deep:#12307f;--tint:#e9f0ff;--mark:#bcd2ff;--err:#c0271c}
+body.student{--ink:#10201a;--sub:#475a51;--line:#d5e2da;--bg:#f2f8f4;--accent:#0b7a4b;--deep:#07472d;--tint:#e3f6ea;--mark:#d3f36b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-weight:750}
+.brand span{font-weight:450;color:var(--sub);margin-left:10px;font-size:15px}
+.kind{font-size:14px;font-weight:650;color:var(--accent);background:var(--tint);border-radius:6px;padding:4px 10px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:12px;border:1px solid transparent;font-weight:680;cursor:pointer;background:var(--accent);color:#fff;transition:background .15s}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);background:var(--card)}
+.btn:disabled{opacity:.6;cursor:default}
+
+/* 선택 화면 */
+.pick{padding:72px 0 96px}
+.pick h1{font-size:clamp(30px,5vw,46px);line-height:1.25;letter-spacing:-.025em;font-weight:780;max-width:16em}
+.pick>.wrap>p{color:var(--sub);margin-top:14px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.door{text-align:left;border:0;border-radius:20px;padding:32px;min-height:250px;cursor:pointer;display:flex;flex-direction:column;color:#fff;background:#12307f;transition:transform .2s}
+.door.s{background:#07472d}
+.door:hover{transform:translateY(-4px)}
+.door b{font-size:26px;line-height:1.35;letter-spacing:-.02em;font-weight:740}
+.door i{font-style:normal;opacity:.85;margin-bottom:10px}
+.door u{margin-top:auto;padding-top:28px;text-decoration:none;font-weight:650}
+
+/* 인트로 */
+.hero{background:var(--deep);color:#fff;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero .sup{opacity:.85}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.22;letter-spacing:-.03em;font-weight:790;margin:12px 0 18px}
+.hero mark{color:var(--ink);background:var(--mark);padding:0 .14em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .btn{background:#fff;color:var(--deep);margin-top:28px}
+.hero .btn:hover{background:var(--mark)}
+.hero .time{margin-left:16px;opacity:.85;font-size:15px}
+.memos{display:grid;gap:16px}
+.memo{background:#fff;color:var(--ink);border-radius:4px 18px 18px 18px;padding:20px 22px;font-size:18px;font-weight:560;line-height:1.5}
+.memo:nth-child(2){margin-left:36px;background:var(--mark)}
+.memo small{display:block;font-size:14px;font-weight:500;opacity:.75;margin-bottom:4px}
+.letter{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;padding-top:56px;padding-bottom:72px;align-items:start}
+.letter .body p+p{margin-top:16px}
+.letter .lead{font-size:21px;font-weight:700}
+.facts{border-top:2px solid var(--ink)}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.facts dt{color:var(--sub);font-size:14px}
+.facts dl,.facts dd{margin:0}
+.facts dd{font-weight:600}
+.facts a{color:inherit}
+.gift{background:var(--mark);border-radius:12px;padding:14px 18px;font-weight:620}
+.guide{margin-top:36px;border-top:2px solid var(--ink)}
+.guide h2{font-size:19px;padding:16px 0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1.2;color:var(--accent)}
+details[open] summary::after{content:"−"}
+details .in{padding:0 0 22px;color:var(--sub);font-size:16px}
+details .in b{color:var(--ink)}
+details ul{margin:10px 0 0;padding-left:20px}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink)}
+
+/* 문항 */
+.run{display:grid;grid-template-columns:250px 1fr;gap:56px;padding-top:44px;padding-bottom:120px;align-items:start}
+.rail{position:sticky;top:32px}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;padding:8px 0;font-size:15px;line-height:1.45;color:var(--sub);cursor:pointer}
+.rail button:disabled{cursor:default;opacity:.65}
+.rail button span{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:650}
+.rail .done span{background:var(--tint);border-color:var(--tint);color:var(--accent)}
+.rail .now{color:var(--ink);font-weight:700}
+.rail .now span{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px 12px;display:none}
+.bar div{display:flex;justify-content:space-between;font-size:14px;font-weight:620;margin-bottom:7px}
+.bar progress{display:block;width:100%;height:6px;border:0;border-radius:3px;overflow:hidden;background:var(--line);-webkit-appearance:none;appearance:none}
+.bar progress::-webkit-progress-bar{background:var(--line)}
+.bar progress::-webkit-progress-value{background:var(--accent);transition:width .3s}
+.bar progress::-moz-progress-bar{background:var(--accent)}
+.q{max-width:700px;animation:in .28s ease-out}
+@keyframes in{from{transform:translateY(10px)}}
+.q .tag{color:var(--accent);font-weight:680;font-size:16px}
+.q h2{font-size:clamp(23px,3.4vw,31px);line-height:1.38;letter-spacing:-.022em;font-weight:750;margin:6px 0 10px;outline:0}
+.meta{color:var(--sub);font-size:16px}
+.meta b{color:var(--accent);font-weight:680}
+.ex{margin-top:18px;padding-left:16px;border-left:3px solid var(--mark);font-size:16px;color:var(--sub)}
+.f{border:0;margin:26px 0 0;padding:0;min-width:0}
+.f>legend,.f>label.l{display:block;padding:0;margin-bottom:10px;font-weight:680}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.wide{grid-template-columns:1fr}
+.o{position:relative;display:flex;gap:13px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;min-height:62px;cursor:pointer;line-height:1.42;transition:border-color .12s,background .12s}
+.o:hover{border-color:var(--accent)}
+.o input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.o:focus-within:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.o .box{flex:none;width:22px;height:22px;border:1.5px solid #8693a5;border-radius:6px;display:grid;place-items:center;background:#fff}
+.o.r .box{border-radius:50%}
+.o .t{font-weight:600}
+.o .t em{display:block;font-style:normal;font-weight:450;font-size:15px;color:var(--sub)}
+.o.on{border-color:var(--accent);background:var(--tint)}
+.o.on .box{background:var(--accent);border-color:var(--accent)}
+.o.on .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:translateY(-1px) rotate(45deg)}
+.o.off{opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .o{min-height:46px;padding:8px 16px;border-radius:23px}
+.chips .box{display:none}
+.chips .o.on{background:var(--accent);color:#fff}
+.in-t{width:100%;background:var(--card);border:1.5px solid #aab5c4;border-radius:12px;padding:14px 16px;min-height:54px}
+.in-t:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.in-t::placeholder{color:#6b7787}
+textarea.in-t{min-height:150px;resize:vertical;display:block}
+.etc{margin-top:10px}
+.cnt{text-align:right;font-size:14px;color:var(--sub);margin-top:6px}
+.sub{background:var(--tint);border-radius:14px;padding:18px}
+.sub>legend{float:left;width:100%}.sub>legend+*{clear:both}
+.err{color:var(--err);font-weight:620;font-size:16px;margin-top:10px}
+.consent{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:15.5px}
+.consent h3{font-size:16px;margin-bottom:10px}
+.consent dl{margin:0;display:grid;grid-template-columns:9em 1fr;gap:8px 14px}
+.consent dt{color:var(--sub)}
+.consent dd{margin:0}
+.consent p{margin-top:14px;font-weight:620}
+.nav{display:flex;gap:12px;margin-top:36px;max-width:700px}
+.nav .next{flex:1;max-width:260px;margin-left:auto}
+.foot{border-top:1px solid var(--line);padding:22px 0 36px;font-size:14.5px;color:var(--sub)}
+.foot a{color:inherit}
+.done-v{padding:88px 0 110px;max-width:680px}
+.done-v h1{font-size:clamp(30px,5vw,46px);line-height:1.28;letter-spacing:-.028em;font-weight:780;outline:0}
+.done-v p{margin:16px 0 30px;color:var(--sub);font-size:18px}
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  .top .brand span{display:none}
+  .pick{padding:44px 0 64px}.doors{grid-template-columns:1fr;margin-top:30px}.door{min-height:190px;padding:24px}.door b{font-size:23px}
+  .hero{padding:40px 0 44px}.hero .wrap,.letter{grid-template-columns:1fr;gap:34px}
+  .hero .btn{width:100%}.hero .time{display:block;margin:12px 0 0;text-align:center}
+  .memo{font-size:17px}.memo:nth-child(2){margin-left:20px}
+  .letter{padding-top:36px;padding-bottom:48px}
+  .running .top{display:none}.bar{display:block}
+  .run{display:block;padding-top:26px;padding-bottom:28px}.rail{display:none}
+  .nav{position:sticky;bottom:0;margin:28px -20px -28px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:4}
+  .nav .next{max-width:none}.nav .prev{padding:0 20px}
+  .done-v{padding:56px 0 72px}.done-v .btn{width:100%}
+}
+@media(max-width:560px){
+  .opts:not(.short){grid-template-columns:1fr}
+  .opts.short .o{padding:12px;gap:10px}
+  .consent dl{grid-template-columns:1fr;gap:2px}.consent dd{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">경운대학교<span>문제해결형 부트캠프</span></div><div class="kind" id="kind" hidden></div></div></header>
+<main id="app"></main>
+<footer class="foot"><div class="wrap">조사기관 경운대학교 · 수행기관 한국교육공학연구소 · 담당자 연락처 <a href="tel:010-3787-0705">010-3787-0705</a><br>통계법 제33조(비밀의 보호 등) 통계작성과정에서 알려진 사항으로서 개인 또는 법인이나 단체의 비밀에 속하는 사항은 보호되어야 한다.</div></footer>
+
+<template id="t-pick"><section class="pick"><div class="wrap">
+  <h1>현장의 불편을 AI로 풀어 볼 문제를 찾습니다</h1><p>해당하는 설문을 골라 주세요.</p>
+  <div class="doors">
+    <button class="door" data-go="org"><i>기업·기관용</i><b>우리 현장의 고민, 대학생 팀이 AI로 함께 풀어 봅니다</b><u>10문항, 약 3~4분</u></button>
+    <button class="door s" data-go="student"><i>학생용</i><b>이 불편, AI로 바꿔 볼까?</b><u>10문항, 약 2~3분</u></button>
+  </div></div></section></template>
+
+<template id="t-org">
+  <section class="hero"><div class="wrap"><div>
+    <p class="sup">AI활용 현장문제 수요조사</p>
+    <h1>우리 현장의 고민, 대학생 팀이 <mark>AI로 함께</mark> 풀어 봅니다</h1>
+    <p>평소 불편했던 일을 편하게 적어 주시면 감사하겠습니다. 작은 문제라도 좋습니다!</p>
+    <button class="btn" data-start>설문 시작하기</button><span class="time">10문항, 약 3~4분</span></div>
+    <div class="memos"><div class="memo"><small>이런 문제를 적어 주세요</small>포장 공정에서 불량을 눈으로 확인하다 보니 놓치는 제품이 자주 나온다.</div><div class="memo">같은 내용의 문의 전화가 많아 담당자가 다른 일을 하기 어렵다.</div></div>
+  </div></section>
+  <section class="wrap letter"><div class="body">
+    <p class="lead">안녕하십니까?</p>
+    <p>교육부와 한국산업기술진흥원(KIAT)이 추진하는 「첨단산업인재양성부트캠프(문제해결형)」 사업과 관련하여, 산업현장에서 실제로 발생하고 있는 AI 기반 현장문제해결 수요를 발굴하고자 본 수요조사를 실시하게 되었습니다.</p>
+    <p>경운대학교는 대학의 학부생들이 기업의 애로기술, 공정개선, 서비스 효율화 등 현장문제를 직접 분석하고, AI 기술을 적용하여 해결책을 도출하는 산학연계프로젝트 교육과정을 설계할 예정입니다. 해당 교육과정의 목적은 기업과 기관이 현장에서 겪는 문제를 대학생 팀이 약 15주 동안 AI를 활용해 해결할 수 있는 첨단산업인재양성을 위함입니다.</p>
+    <p>제공해 주신 현장문제는 대학 및 전문가 검증과정을 거쳐 학생프로젝트 과제로 배정되며, 참여기업에는 현직자 멘토링 참여, 산출물 검증, 우수과제에 대한 후속실증지원 등 다양한 산학협력 혜택이 제공됩니다.</p>
+    <p>귀 기관의 적극적인 참여와 응답을 부탁드립니다.</p>
+    <p>2026년 12월 31일<br><b>경운대학교</b></p>
+    <div class="guide"><h2>조사문항 이해를 돕기 위한 안내</h2>
+      <details><summary>수요발굴 개요 및 목적</summary><div class="in"><b>학부생 수행 적합성 중심 발굴</b><br>기업 및 기관의 산업현장에서 실제로 발생하는 다양한 문제 중, 학부생 수준에서 AI 기술을 활용하여 분석·설계·해결이 가능한 현장문제 수요를 수집하고 분석하기 위한 것입니다. 이를 통해 현장문제의 분야, 수준(예. 해결난이도 상-중-하), 요구역량 등을 구체적으로 도출하고자 합니다.<br><br><b>수요조사 실시방식</b><br>대상기업 및 기관을 지정하여 H.P 문자발송 및 온라인 수요조사를 추진하며, 응답기업의 실제 수요를 사업운영 계획 및 교육과정에 반영하기 위함입니다.</div></details>
+      <details><summary>주요 현장문제 수요 및 대표 예시</summary><div class="in">기업의 애로기술 해소, 산업현장 실제 적용, 서비스 개선(효율성, 안전성 제고 등) 등 실무직결형 과제를 주로 발굴해 주시기 바랍니다.<ul><li>AI VOC 분석을 통한 캠퍼스 개선 서비스 기획</li><li>공공주택 단지 열환경 개선 우선지역 추천 시스템 개발</li><li>지역 문화원 활성화를 위한 AI기반 초개인화 큐레이션 서비스 개발</li><li>응급실 과밀화 원인 분석 및 흐름 개선 시스템 개발</li><li>AI 기반 반도체 제조 공정 예지 보전 시스템 개발</li></ul></div></details>
+      <details><summary>수요조사 분석 및 분류체계</summary><div class="in"><b>문제분야 및 난이도(속성) 측정</b><br>수요조사를 통해 문제분야(산업·기술·과학, 지역·사회, 경영·경제 등)를 분류하고, 문제해결 난이도 및 속성을 3가지(집중해결형, 종합설계형, 혁신탐험형) 유형으로 종합분석할 예정입니다(4번 문항 관련).
+        <div class="tbl"><table><tr><th>문제난이도</th><th>설명</th><th>문항 4번 질문</th></tr><tr><td>집중해결형</td><td>문제와 범위가 명확하여 구체적 해결안 도출</td><td>원인이 분명하고, 해결 방법도 대략 알고 있다</td></tr><tr><td>종합설계형</td><td>다양한 요소를 종합적 분석, 높은 수준 해결안 설계</td><td>원인이 여러 가지로 얽혀 있어 따져 보아야 한다</td></tr><tr><td>혁신탐험형</td><td>불확실성이 높아 새로운 접근과 대안을 탐색</td><td>원인이나 해결 방법을 아직 잘 모르겠다</td></tr></table></div><br>
+        <b>학부생 요구역량 분석</b><br>프로젝트 해결에 필요한 학부생의 8대 주요역량의 필요도를 파악하여, 추후 맞춤형 팀구성에 반영할 예정입니다(5번 문항 관련).
+        <div class="tbl"><table><tr><th>요구역량</th><th>문항 5번 결과물</th></tr><tr><td>데이터·AI 활용</td><td>자동으로 찾거나 예측해 주는 AI 시제품</td></tr><tr><td>공학·기술설계</td><td>장치·설비 개선 설계안</td></tr><tr><td>통계·정량분석</td><td>데이터 분석 결과</td></tr><tr><td>정책·제도분석</td><td>운영 기준·제도 개선안</td></tr><tr><td>비즈니스·사업화</td><td>사업화·마케팅 방안</td></tr><tr><td>콘텐츠·디자인제작</td><td>디자인·영상 등 콘텐츠</td></tr><tr><td>외국어·국제분석</td><td>해외 시장·외국어 자료 조사</td></tr><tr><td>현장·사용자분석</td><td>현장·이용자 조사 결과</td></tr></table></div></div></details>
+      <details><summary>기업 참여의향 및 협력범위 확인</summary><div class="in">단발성 문제출제에 그치지 않고, 사업추진 전 과정에 걸친 기업의 실질적인 참여의향을 확인하여, 유기적인 산학협력체계를 구축하고자 합니다. 참여 범위를 선택해 주시기 바랍니다.<ul><li>문제제시(현장과제출제)</li><li>문제검증(수행적합성 검토)</li><li>수행지도(현직자 멘토링 참여)</li><li>결과확인 및 검증(산출물평가)</li><li>후속실증 지원(현장실증 및 사업화연계)</li></ul></div></details>
+    </div></div>
+    <aside class="facts"><dl><div><dt>응답 내용 보호</dt><dd>답변하신 모든 내용은 ‘통계법’에 의해 보호받으므로 익명으로 처리되며, 통계목적 이외에는 사용하지 않습니다.</dd></div><div><dt>과제 선정</dt><dd>보내 주신 문제는 검토를 거쳐 일부만 과제로 선정되며, 사업 선정 결과에 따라 진행됩니다.</dd></div><div><dt>작성 시 유의</dt><dd>영업비밀이나 개인정보는 적지 마십시오.</dd></div><div><dt>수행기관</dt><dd>한국교육공학연구소<br><a href="tel:010-3787-0705">010-3787-0705</a></dd></div></dl></aside>
+  </section></template>
+
+<template id="t-student">
+  <section class="hero"><div class="wrap"><div>
+    <p class="sup">AI활용 관심분야 수요조사</p>
+    <h1>이 불편,<br><mark>AI로 바꿔</mark> 볼까?</h1>
+    <p>AI 전공자가 아니더라도 세상을 바꿀 아이디어를 가진 경운대학교 학생이라면 누구나 참여할 수 있어요.</p>
+    <button class="btn" data-start>설문 시작하기</button><span class="time">10문항, 약 2~3분</span></div>
+    <div class="memos"><div class="memo"><small>이런 불편이면 충분해요</small>시험 기간에 도서관 빈자리를 찾느라 층마다 돌아다닌다.</div><div class="memo">할머니가 병원 예약 앱을 쓰기 어려워하신다.</div></div>
+  </div></section>
+  <section class="wrap letter"><div class="body">
+    <p class="lead">재학생 여러분, 안녕하세요!</p>
+    <p>교육부 「첨단산업인재양성부트캠프(문제해결형)」에서는 여러분이 평소 관심있었던 주제나 일상·산업현장에서 AI 기술로 해결해 보고 싶었던 참신한 문제아이디어 및 관심분야를 수집하고 있습니다.</p>
+    <p>본 수요조사결과는 프로젝트 참여학생의 계열별비중(%) 결정, 최적의 다학제 팀 구성, 그리고 여러분의 적성에 꼭맞는 기업현장 문제 매칭을 위한 핵심기초자료로 활용됩니다.</p>
+    <p>여러분이 고른 분야와 적어 준 불편은 기업 문제를 고르고 프로젝트 팀을 꾸릴 때 참고할 예정입니다~ 부담없이 응답해 주시기 바랍니다.</p>
+    <p class="gift">우수한 문제 아이디어를 제안해 준 학생에게는 소정의 커피쿠폰을 선물로 보내드립니다!</p>
+    <p>2026년 12월 31일<br><b>경운대학교</b></p></div>
+    <aside class="facts"><dl><div><dt>응답 내용 보호</dt><dd>답변하신 모든 내용은 ‘통계법’에 의해 보호받으므로 익명으로 처리되며, 통계목적 이외에는 사용하지 않습니다.</dd></div><div><dt>수행기관</dt><dd>한국교육공학연구소<br><a href="tel:010-3787-0705">010-3787-0705</a></dd></div></dl></aside>
+  </section></template>
+
+<script>
+/**
+ * 문항 정의. 화면, 서버 검증, 시트 열, 집계표가 모두 이 파일을 씁니다.
+ * 배포를 시작한 뒤에는 열 순서가 바뀌지 않도록 항목을 추가·삭제하지 마세요. (문구 수정은 괜찮습니다)
+ *  v: 시트에 저장되는 값 / d: 보조 설명 / tag: 유형 이름 / map: 분석용 분류값
+ */
+var SUB_FIELDS_ = ['반도체', '디스플레이', '모빌리티', '이차전지', '바이오', '의료·헬스', '기계·로봇', '전자·가전', '조선·해양',
+  '우주·항공', '에너지·환경', 'ICT·AI', '소재·화학', '농·축·수산', '국방·방산'].map(function (v) { return { v: v }; });
+
+var SURVEYS = {
+  org: {
+    name: '기업·기관용', sheet: '기관_응답', contactSheet: '기관_연락처', prefix: 'ORG',
+    questions: [
+      { tag: '문제 분야', title: '해결하고 싶은 문제는 어느 분야에 가깝습니까?', fields: [
+        { k: 'area', col: '문제분야', kind: 'choice', multi: true, max: 2, other: true, options: [
+          { v: '산업·기술', d: '생산, 품질, 설비, 연구개발' }, { v: '지역·사회', d: '안전, 교통, 주거, 지역 활성화' },
+          { v: '경영·경제', d: '영업, 물류, 고객 응대, 사무' }, { v: '문화·예술', d: '관광, 콘텐츠, 디자인, 스포츠' },
+          { v: '보건·복지', d: '의료, 건강, 돌봄' }, { v: '행정·국방·국제', d: '민원, 방산, 해외 협력' }] },
+        { k: 'sub', col: '산업 세부분야', label: '산업·기술 세부 분야', kind: 'choice', multi: true, chips: true, other: true,
+          showIf: { k: 'area', has: '산업·기술' }, options: SUB_FIELDS_ }] },
+      { tag: '문제관련 주요 내용/키워드 ①', title: '현장에서 겪고 있는 문제를 한두 문장으로 적어 주십시오.',
+        help: '어디에서, 어떤 일 때문에, 무엇이 불편한지만 적으시면 됩니다. 해결 방법은 적지 않으셔도 됩니다.',
+        note: '영업비밀이나 개인정보는 적지 마십시오.',
+        examples: ['포장 공정에서 불량을 눈으로 확인하다 보니 놓치는 제품이 자주 나온다.', '같은 내용의 문의 전화가 많아 담당자가 다른 일을 하기 어렵다.'],
+        fields: [{ k: 'problem', col: '문제 내용', kind: 'text', long: true, required: true, max: 1000, aria: '현장 문제', error: '현장에서 겪고 있는 문제를 적어 주십시오.' }] },
+      { tag: '문제관련 주요 내용/키워드 ②', title: '이 문제 때문에 가장 부담이 되는 것은 무엇입니까?', fields: [
+        { k: 'burden', col: '주요 부담', kind: 'choice', multi: true, max: 2, other: true, options: [
+          { v: '시간·인력 부족' }, { v: '비용 증가' }, { v: '품질 저하·불량' }, { v: '안전사고 위험' }, { v: '고객·이용자 불만' }, { v: '매출·홍보 부진' }] }] },
+      { tag: '문제 난이도', title: '이 문제의 원인과 해결 방법을 어느 정도 알고 계십니까?', fields: [
+        { k: 'level', col: '원인·해결방법 인지', mapCol: '문제속성', kind: 'choice', wide: true, options: [
+          { v: '원인이 분명하고, 해결 방법도 대략 알고 있다', tag: '집중해결형', map: '집중해결형' },
+          { v: '원인이 여러 가지로 얽혀 있어 따져 보아야 한다', tag: '종합설계형', map: '종합설계형' },
+          { v: '원인이나 해결 방법을 아직 잘 모르겠다', tag: '혁신탐험형', map: '혁신탐험형' }] }] },
+      { tag: '문제해결대상(학부생) 요구역량', title: '대학생 팀에게서 어떤 결과물을 받으면 도움이 되겠습니까?', fields: [
+        { k: 'output', col: '희망 결과물', mapCol: '요구역량', kind: 'choice', multi: true, max: 2, other: true, options: [
+          { v: '데이터 분석 결과', map: '통계·정량분석' }, { v: '자동으로 찾거나 예측해 주는 AI 시제품', map: '데이터·AI 활용' },
+          { v: '장치·설비 개선 설계안', map: '공학·기술설계' }, { v: '현장·이용자 조사 결과', map: '현장·사용자분석' },
+          { v: '사업화·마케팅 방안', map: '비즈니스·사업화' }, { v: '디자인·영상 등 콘텐츠', map: '콘텐츠·디자인제작' },
+          { v: '운영 기준·제도 개선안', map: '정책·제도분석' }, { v: '해외 시장·외국어 자료 조사', map: '외국어·국제분석' },
+          { v: '잘 모르겠다', d: '협의 필요' }] }] },
+      { tag: '출제자 지원 사항', title: '학생 팀에게 제공할 수 있는 도움은 무엇입니까?', fields: [
+        { k: 'support', col: '지원 가능 사항', kind: 'choice', multi: true, other: true, options: [
+          { v: '관련 데이터' }, { v: '문서·사진 등 자료' }, { v: '현장 방문·조사' }, { v: '담당자 면담·자문' }, { v: '시설·장비 사용' },
+          { v: '결과물 시험 적용' }, { v: '아직 정하기 어렵다', only: true }] }] },
+      { tag: '문제활용/공개 범위', title: '보내 주신 문제를 어디까지 공개해도 됩니까?', fields: [
+        { k: 'open', col: '공개 범위', kind: 'choice', wide: true, options: [
+          { v: '기관명과 내용 모두 공개 가능' }, { v: '기관명은 가리고 내용만 공개 가능' }, { v: '참여 학생과 지도교수에게만 공개' }, { v: '협의한 뒤에 결정' }] }] },
+      { tag: '프로젝트 참여 의향', title: '프로젝트가 진행된다면 어떤 방식으로 참여하실 수 있습니까?', fields: [
+        { k: 'join', col: '참여 방식', kind: 'choice', multi: true, options: [
+          { v: '문제 제시' }, { v: '문제 검증', d: '과제로 적합한지 함께 검토' }, { v: '수행 지도', d: '현장 멘토' }, { v: '결과 확인·검증' },
+          { v: '후속 실증 지원', d: '현장에서 시험' }, { v: '이번에는 의견만 제출', only: true }] }] },
+      { tag: '출제기관 정보', title: '귀 기관의 이름과 유형을 알려 주십시오.', fields: [
+        { k: 'orgName', col: '기관명', label: '기관명', kind: 'text', required: true, max: 100, auto: 'organization', error: '기관명을 적어 주십시오.' },
+        { k: 'orgType', col: '기관 유형', label: '기관 유형 (1개)', kind: 'choice', required: true, other: true, error: '기관 유형을 골라 주십시오.', options: [
+          { v: '기업' }, { v: '정부·지자체' }, { v: '공공기관' }, { v: '연구기관' }, { v: '대학·교육기관' }, { v: '협회·단체' }] }] },
+      { tag: '담당자 정보 및 정보동의', title: '문제 내용을 확인하기 위해 연락드릴 분을 적어 주십시오.', hint: '개인정보 동의 시',
+        help: '동의하지 않으셔도 1~9번은 제출하실 수 있습니다.',
+        consent: { title: '개인정보 수집·이용 동의서 (기업·기관용)', items: [
+          ['수집·이용 목적', '부트캠프 현장문제 수요 발굴, 담당자 연락, 멘토링 연계, 과제 검증 및 후속 실증 지원 안내'],
+          ['수집 항목', '기관/기업명, 출제자 성명, 직위, 연락처(H.P), 이메일 주소, 관련 경력'],
+          ['보유 및 이용 기간', '사업 종료 및 성과관리 완료 시(최장 3년)까지 보유 후 파기'],
+          ['동의 거부 권리', '동의를 거부할 수 있으나, 거부 시 현장문제 출제 및 멘토링 연계 안내가 제한될 수 있습니다.']],
+          confirm: '본인은 위의 내용을 숙지하였으며, 개인정보 수집 및 이용에 동의합니다.' },
+        fields: [
+          { k: 'consent', col: '개인정보 동의', kind: 'choice', options: [{ v: '동의함' }, { v: '동의하지 않음' }] },
+          { k: 'name', col: '성명', label: '성명', kind: 'text', pii: true, required: true, max: 40, auto: 'name', error: '성명을 적어 주십시오.' },
+          { k: 'position', col: '직위', label: '직위 (선택)', kind: 'text', pii: true, max: 40, auto: 'organization-title' },
+          { k: 'career', col: '관련 경력', label: '관련 경력 (선택)', kind: 'choice', pii: true, chips: true, options: [{ v: '5년 미만' }, { v: '5~10년 미만' }, { v: '10년 이상' }] },
+          { k: 'phone', col: '휴대전화', label: '휴대전화', kind: 'text', format: 'phone', pii: true, required: true, max: 13, auto: 'tel', ph: '010-0000-0000', error: '휴대전화 번호를 확인해 주십시오.' },
+          { k: 'email', col: '이메일', label: '이메일 (선택)', kind: 'text', format: 'email', pii: true, max: 100, auto: 'email', ph: 'name@example.com', error: '이메일 주소를 확인해 주십시오.' }] }
+    ]
+  },
+
+  student: {
+    name: '학생용', sheet: '학생_응답', contactSheet: '학생_연락처', prefix: 'STU',
+    questions: [
+      { tag: '문제 분야', title: 'AI로 바꿔 보고 싶은 분야는 어디인가요?', fields: [
+        { k: 'area', col: '문제분야', kind: 'choice', multi: true, max: 2, other: true, options: [
+          { v: '산업·기술', d: '공장, 기계, 드론, 로봇' }, { v: '지역·사회', d: '안전, 교통, 우리 동네' },
+          { v: '경영·경제', d: '가게, 쇼핑, 마케팅, 창업' }, { v: '문화·예술', d: '여행, 공연, 영상, 스포츠' },
+          { v: '보건·복지', d: '건강, 병원, 돌봄' }, { v: '행정·국방·국제', d: '민원, 군, 해외' }] },
+        { k: 'sub', col: '산업 세부분야', label: '산업·기술 세부 분야', kind: 'choice', multi: true, chips: true, other: true,
+          showIf: { k: 'area', has: '산업·기술' }, options: SUB_FIELDS_ }] },
+      { tag: '불편 문제', title: '학교, 동네, 아르바이트, 실습 현장에서 “이건 좀 바뀌면 좋겠다” 싶었던 일을 한 문장으로 적어 주세요.',
+        help: '해결 방법을 몰라도 괜찮아요. 사소해 보이는 불편도 좋아요.',
+        examples: ['시험 기간에 도서관 빈자리를 찾느라 층마다 돌아다닌다.', '할머니가 병원 예약 앱을 쓰기 어려워하신다.'],
+        fields: [{ k: 'problem', col: '불편 문제', kind: 'text', long: true, max: 1000, aria: '바뀌면 좋겠는 일', error: '바뀌면 좋겠다 싶었던 일을 적어 주세요.' }] },
+      { tag: '불편을 겪는 대상자', title: '2번의 불편을 주로 겪는 사람은 누구인가요?', showIf: { k: 'problem' }, fields: [
+        { k: 'who', col: '불편 대상자', kind: 'choice', other: true, showIf: { k: 'problem' }, options: [
+          { v: '대학생·청년' }, { v: '지역 주민' }, { v: '어르신·환자·장애인' }, { v: '현장에서 일하는 사람' }, { v: '가게·기업 운영자' }] }] },
+      { tag: '희망 역할', title: '팀 프로젝트를 한다면 어떤 역할을 맡고 싶나요?', fields: [
+        { k: 'role', col: '희망 역할', mapCol: '역량 분류', kind: 'choice', multi: true, max: 2, options: [
+          { v: 'AI 도구로 만들거나 자동화하기', map: '데이터·AI 활용' }, { v: '기계·장치·시스템 설계하기', map: '공학·기술설계' },
+          { v: '숫자와 통계로 분석하기', map: '통계·정량분석' }, { v: '사람들을 만나 조사·인터뷰하기', map: '현장·사용자분석' },
+          { v: '디자인·영상·콘텐츠 만들기', map: '콘텐츠·디자인제작' }, { v: '사업 아이디어·홍보 기획하기', map: '비즈니스·사업화' },
+          { v: '법·제도·정책 조사하기', map: '정책·제도분석' }, { v: '외국어 자료·해외 사례 찾기', map: '외국어·국제분석' }] }] },
+      { tag: 'AI활용 경험', title: 'AI를 어느 정도 써 보았나요?', hint: '가장 가까운 것 1개', fields: [
+        { k: 'aiExp', col: 'AI 활용 경험', kind: 'choice', wide: true, options: [
+          { v: '거의 써 본 적이 없다' }, { v: '챗GPT 같은 대화형 AI로 검색이나 과제를 해 보았다' },
+          { v: '문서·이미지·영상 제작 등 여러 AI 도구를 써 보았다' }, { v: '코딩이나 데이터 분석에 써 보았거나, 직접 AI 서비스를 만들어 보았다' }] }] },
+      { tag: '프로젝트 수행 경험', title: '지금까지 해 본 프로젝트를 모두 골라 주세요.', fields: [
+        { k: 'projExp', col: '프로젝트 경험', kind: 'choice', multi: true, options: [
+          { v: '수업 팀 과제' }, { v: '캡스톤디자인' }, { v: '공모전·경진대회' }, { v: '기업·기관과 함께한 프로젝트' }, { v: '아직 없다', only: true }] }] },
+      { tag: '프로젝트 참여 의향', title: '기업의 실제 문제를 팀으로 해결하는 한 학기 프로젝트에 참여하고 싶나요?', fields: [
+        { k: 'join', col: '참여 의향', kind: 'choice', wide: true, options: [
+          { v: '1학기에 참여하고 싶다' }, { v: '2학기에 참여하고 싶다' }, { v: '학기와 상관없이 참여하고 싶다' },
+          { v: '설명을 더 들어 보고 정하고 싶다' }, { v: '참여할 생각이 없다' }] }] },
+      { tag: '참여 동기', title: '참여를 결정할 때 가장 중요한 것은 무엇인가요?', fields: [
+        { k: 'motive', col: '참여 동기', kind: 'choice', multi: true, max: 2, other: true, options: [
+          { v: '학점 인정' }, { v: '장학금·활동비' }, { v: '취업에 도움' }, { v: '기업 현장 경험' }, { v: '수업·시간 부담이 적음' }, { v: '함께할 팀원·멘토' }] }] },
+      { tag: '문제 제안자 정보', title: '학과와 학년을 알려 주세요.', fields: [
+        { k: 'dept', col: '학과', label: '학과', kind: 'text', required: true, max: 60, error: '학과를 적어 주세요.' },
+        { k: 'grade', col: '학년', label: '학년', kind: 'choice', chips: true, required: true, error: '학년을 골라 주세요.', options: [{ v: '1학년' }, { v: '2학년' }, { v: '3학년' }, { v: '4학년' }] }] },
+      { tag: '정보 동의 및 연락처 기입', title: '커피쿠폰과 프로젝트 안내를 받을 휴대전화 번호를 적어 주세요.', hint: '개인정보 동의 시',
+        help: '동의하지 않아도 1~9번은 제출할 수 있어요.',
+        consent: { title: '개인정보 수집·이용 동의서 (학생용)', items: [
+          ['수집·이용 목적', '다학제 프로젝트팀 구성 및 기업문제 매칭, 우수 제안자 경품 발송'],
+          ['수집 항목', '휴대폰 번호(H.P)'],
+          ['보유 및 이용 기간', '부트캠프 사업 참여자 선발 및 팀 매칭 완료 시(최장 1년)까지 보유 후 파기'],
+          ['동의 거부 권리', '동의를 거부할 수 있으나, 거부 시 쿠폰과 안내는 받을 수 없습니다.']],
+          confirm: '본인은 위의 내용을 숙지하였으며, 개인정보 수집 및 이용에 동의합니다.' },
+        fields: [
+          { k: 'consent', col: '개인정보 동의', kind: 'choice', options: [{ v: '동의함' }, { v: '동의하지 않음' }] },
+          { k: 'phone', col: '휴대전화', label: '휴대전화', kind: 'text', format: 'phone', pii: true, required: true, max: 13, auto: 'tel', ph: '010-0000-0000', error: '휴대전화 번호를 확인해 주세요.' }] }
+    ]
+  }
+};
+
+// 모든 문항은 하나 이상 답해야 넘어갑니다. 10번은 동의 여부만 고르면 되고, 동의하지 않아도 제출됩니다.
+Object.keys(SURVEYS).forEach(function (type) {
+  var end = type === 'org' ? ' 주십시오.' : ' 주세요.';
+  SURVEYS[type].questions.forEach(function (q) {
+    var f = q.fields[0];
+    f.required = true;
+    f.error = f.error || (f.k === 'consent' ? '동의 여부를 골라' : f.multi ? '하나 이상 골라' : '하나를 골라') + end;
+  });
+});
+/* 구글 로그인 정보 없이 접수 창구와 통신 */
+function api(url, body) {
+  var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 60000);
+  var o = { credentials: 'omit', signal: c ? c.signal : undefined };
+  if (body) { o.method = 'POST'; o.headers = { 'Content-Type': 'text/plain;charset=utf-8' }; o.body = JSON.stringify(body); }
+  return fetch(url, o).then(function (r) { if (!r.ok) throw new Error(''); return r.json(); })
+    .then(function (d) { clearTimeout(t); return d; }, function (e) { clearTimeout(t); throw e; });
+}
+var BOOT = { type: 'student', surveys: SURVEYS };
+(function () {
+  var app = document.getElementById('app'), type = '', S, a, step, reached, token, sending = false;
+  var respondent = uid();
+  function uid() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function top() { window.scrollTo(0, 0); }
+  function formal() { return type === 'org'; }
+
+  /* 작성 중 내용은 이 탭에만 보관. 연락처는 보관하지 않음 */
+  function save() {
+    try {
+      var d = {}; piiless(function (k) { if (a[k] !== undefined) d[k] = a[k]; });
+      sessionStorage.setItem('kwu-' + type, JSON.stringify({ a: d, step: step, reached: reached, token: token }));
+    } catch (e) {}
+  }
+  function piiless(fn) { S.questions.forEach(function (q) { q.fields.forEach(function (f) { if (!f.pii && f.k !== 'consent') { fn(f.k); if (f.other) fn(f.k + '_etc'); } }); }); }
+  function load() {
+    a = {}; step = 0; reached = 0; token = uid();
+    try {
+      var d = JSON.parse(sessionStorage.getItem('kwu-' + type));
+      if (d && d.a) { a = d.a; step = d.step || 0; reached = d.reached || 0; token = d.token || token; return true; }
+    } catch (e) {}
+    return false;
+  }
+  function clear() { try { sessionStorage.removeItem('kwu-' + type); } catch (e) {} }
+
+  function arr(k) { return a[k] || []; }
+  function shown(x) { if (!x.showIf) return true; var v = a[x.showIf.k]; return x.showIf.has ? (v || []).indexOf(x.showIf.has) >= 0 : !!(v && v.trim()); }
+  function fieldShown(f) { return shown(f) && (!f.pii || arr('consent')[0] === '동의함'); }
+  function empty(f) { var v = a[f.k]; return !v || (typeof v === 'string' ? !v.trim() : !v.length); }
+  function problemOf(f) {
+    if (!fieldShown(f)) return '';
+    if (empty(f)) return f.required ? f.error : '';
+    if (f.format === 'phone' && !/^01[016789]-?\d{3,4}-?\d{4}$/.test(a[f.k].trim())) return f.error;
+    if (f.format === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a[f.k].trim())) return f.error;
+    return '';
+  }
+
+  function show(id) { app.textContent = ''; app.appendChild(document.getElementById(id).content.cloneNode(true)); document.body.classList.remove('running'); top(); }
+  function pick() { show('t-pick'); app.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { intro(b.dataset.go); }; }); }
+  function intro(t) {
+    type = t; S = BOOT.surveys[t];
+    document.body.className = t === 'student' ? 'student' : '';
+    var k = document.getElementById('kind'); k.hidden = false; k.textContent = S.name;
+    show('t-' + t);
+    var resumed = load(), b = app.querySelector('[data-start]');
+    if (resumed) b.textContent = '이어서 작성하기';
+    b.onclick = render;
+  }
+
+  function hintOf(q) {
+    if (q.hint !== undefined) return q.hint;
+    var f = q.fields[0], need = q.fields.some(function (x) { return x.required; });
+    if (f.kind === 'text') return need ? '필수' : '선택';
+    return f.multi ? (f.max ? '1개 이상, 최대 ' + f.max + '개' : '1개 이상, 해당하는 것 모두') : '1개';
+  }
+
+  function render() {
+    document.body.classList.add('running');
+    reached = Math.max(reached, step); save();
+    var qs = S.questions, q = qs[step];
+    app.textContent = '';
+
+    var bar = el('div', 'bar'), row = el('div'), pr = el('progress');
+    row.append(el('span', '', S.name + ' 설문'), el('span', '', (step + 1) + ' / ' + qs.length));
+    pr.max = qs.length; pr.value = step + 1; pr.setAttribute('aria-label', '진행률'); bar.append(row, pr); app.append(bar);
+
+    var run = el('div', 'wrap run'), rail = el('nav', 'rail'), ol = el('ol'); rail.setAttribute('aria-label', '문항 목록');
+    qs.forEach(function (x, i) {
+      var li = el('li'), b = el('button', i === step ? 'now' : i <= reached ? 'done' : ''); b.type = 'button';
+      b.append(el('span', '', i + 1), document.createTextNode(x.tag));
+      b.disabled = i > reached || !shown(x); if (i === step) b.setAttribute('aria-current', 'step');
+      b.onclick = function () { if (!sending) go(i); }; li.append(b); ol.append(li);
+    });
+    rail.append(ol);
+
+    var col = el('div'), box = el('section', 'q');
+    box.append(el('p', 'tag', (step + 1) + '. ' + q.tag));
+    var h = el('h2', '', q.title); h.tabIndex = -1; box.append(h);
+    var hint = hintOf(q);
+    if (hint || q.help) { var m = el('p', 'meta'); if (hint) m.append(el('b', '', hint)); if (hint && q.help) m.append(' · '); if (q.help) m.append(q.help); box.append(m); }
+    if (q.note) box.append(el('p', 'meta', q.note));
+    if (q.examples) { var ex = el('div', 'ex'); q.examples.forEach(function (t) { ex.append(el('p', '', '예) ' + t)); }); box.append(ex); }
+    if (q.consent) {
+      var c = el('div', 'consent'), dl = el('dl'); c.append(el('h3', '', q.consent.title));
+      q.consent.items.forEach(function (it) { dl.append(el('dt', '', it[0]), el('dd', '', it[1])); });
+      c.append(dl, el('p', '', q.consent.confirm)); box.append(c);
+    }
+    var next = el('button', 'btn next'), holders = [];
+    q.fields.forEach(function (f) { var n = field(f, refresh); holders.push([f, n]); box.append(n); });
+    var err = el('p', 'err'); err.setAttribute('role', 'alert'); err.hidden = true; box.append(err);
+
+    function refresh() {
+      holders.forEach(function (x) { x[1].hidden = !fieldShown(x[0]); });
+      next.textContent = step === qs.length - 1 ? '제출하기' : '다음';
+      err.hidden = true; save();
+    }
+    function fail(msg, f) {
+      err.textContent = msg; err.hidden = false;
+      var t = f && holders.filter(function (x) { return x[0] === f; })[0];
+      t = t && t[1].querySelector('input,textarea'); if (t) t.focus(); else err.scrollIntoView({ block: 'center' });
+    }
+    function bad() { for (var i = 0; i < q.fields.length; i++) { var p = problemOf(q.fields[i]); if (p) { fail(p, q.fields[i]); return true; } } return false; }
+
+    var nav = el('div', 'nav'), prev = el('button', 'btn ghost prev', '이전'); prev.type = next.type = 'button';
+    prev.onclick = function () { if (sending) return; var i = step - 1; while (i >= 0 && !shown(qs[i])) i--; if (i < 0) intro(type); else go(i); };
+    next.onclick = function () {
+      if (sending || bad()) return;
+      if (step < qs.length - 1) { var i = step + 1; while (!shown(qs[i])) i++; go(i); return; }
+      for (var j = 0; j < qs.length; j++) if (qs[j].fields.some(problemOf)) { go(j); app.querySelector('.next').click(); return; }
+      submit(next, prev, fail);
+    };
+    nav.append(prev, next); col.append(box, nav); run.append(rail, col); app.append(run);
+    refresh(); top(); h.focus({ preventScroll: true });
+  }
+  function go(i) { step = i; render(); }
+
+  function field(f, changed) {
+    if (f.kind === 'text') {
+      var w = el('div', 'f'), id = 'i-' + f.k, inp = el(f.long ? 'textarea' : 'input', 'in-t');
+      if (f.label) { var l = el('label', 'l', f.label); l.htmlFor = id; w.append(l); } else inp.setAttribute('aria-label', f.aria);
+      inp.id = id; inp.maxLength = f.max; inp.value = a[f.k] || ''; if (f.ph) inp.placeholder = f.ph;
+      if (f.auto) inp.autocomplete = f.auto;
+      if (!f.long) inp.type = f.format === 'phone' ? 'tel' : f.format === 'email' ? 'email' : 'text';
+      w.append(inp);
+      var cnt = f.long && el('p', 'cnt'); if (cnt) w.append(cnt);
+      var count = function () { if (cnt) cnt.textContent = inp.value.length + ' / ' + f.max + '자'; }; count();
+      inp.oninput = function () {
+        if (f.format === 'phone') {
+          var d = inp.value.replace(/\D/g, '').slice(0, 11);
+          inp.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+        }
+        a[f.k] = inp.value; count(); changed();
+      };
+      return w;
+    }
+    var fs = el('fieldset', 'f' + (f.showIf && f.showIf.has ? ' sub' : ''));
+    if (f.label) fs.append(el('legend', '', f.label + (f.showIf && f.showIf.has ? ' (선택, 복수 가능)' : '')));
+    var opts = f.options.concat(f.other ? [{ v: '기타' }] : []);
+    var short = opts.every(function (o) { return o.v.length <= 7 && !o.d; });
+    var g = el('div', f.chips ? 'chips' : 'opts' + (f.wide ? ' wide' : short ? ' short' : '')), items = [], etc;
+    opts.forEach(function (o) {
+      var l = el('label', 'o' + (f.multi ? '' : ' r')), i = el('input'), t = el('span', 't');
+      i.type = f.multi ? 'checkbox' : 'radio'; i.name = f.k; i.value = o.v;
+      if (o.tag) t.append(el('em', '', o.tag)); t.append(o.v); if (o.d) t.append(el('em', '', o.d));
+      l.append(i, el('span', 'box'), t); g.append(l); items.push([o, i, l]);
+      i.onchange = function () {
+        var v = arr(f.k).slice();
+        if (!f.multi) v = [o.v];
+        else if (!i.checked) v = v.filter(function (x) { return x !== o.v; });
+        else if (o.only) v = [o.v];
+        else {
+          v = v.filter(function (x) { return !f.options.some(function (p) { return p.only && p.v === x; }); });
+          if (f.max && v.length >= f.max) { paint(); msg.hidden = false; return; }
+          v.push(o.v);
+        }
+        a[f.k] = v; paint(); changed();
+        if (o.v === '기타' && i.checked) etc.focus();
+      };
+    });
+    fs.append(g);
+    if (f.other) {
+      etc = el('input', 'in-t etc'); etc.type = 'text'; etc.maxLength = 200; etc.placeholder = '기타 내용을 적어 주세요'; etc.setAttribute('aria-label', '기타 내용');
+      etc.value = a[f.k + '_etc'] || ''; etc.oninput = function () { a[f.k + '_etc'] = etc.value; save(); }; fs.append(etc);
+    }
+    var msg = el('p', 'err', '최대 ' + f.max + '개까지 고를 수 있습니다. 바꾸려면 먼저 고른 것을 해제해 주세요.'); msg.setAttribute('role', 'status'); fs.append(msg);
+    function paint() {
+      var v = arr(f.k), full = f.multi && f.max && v.length >= f.max; msg.hidden = true;
+      items.forEach(function (x) { var on = v.indexOf(x[0].v) >= 0; x[1].checked = on; x[2].classList.toggle('on', on); x[2].classList.toggle('off', !!full && !on); });
+      if (etc) etc.hidden = v.indexOf('기타') < 0;
+    }
+    paint(); return fs;
+  }
+
+  function submit(btn, prev, fail) {
+    sending = true; btn.disabled = prev.disabled = true; btn.textContent = '제출하는 중';
+    function stop(e) {
+      sending = false; btn.disabled = prev.disabled = false; btn.textContent = '제출하기';
+      var m = e && e.message ? e.message.replace(/^(Error|Exception):\s*/, '') : '';
+      fail(/[가-힣]/.test(m) ? m : '제출하지 못했습니다. 작성한 내용은 그대로 있으니 인터넷 연결을 확인하고 다시 눌러 주세요.');
+    }
+    api('https://script.google.com/macros/s/AKfycbxTpcp993XPEKLXECfodv2jrWw4JCS7jmUhOBEHZZnTVK5391SzpRhUAwCtOA6FTWdAXQ/exec', { type: type, token: token, respondent: respondent, answers: a }).then(function (r) {
+      if (!r || !r.ok) return stop({ message: r && r.error }); sending = false; clear(); finish();
+    }, function () { stop(); });
+  }
+
+  function finish() {
+    document.body.classList.remove('running'); app.textContent = '';
+    var v = el('section', 'wrap'), d = el('div', 'done-v'), h = el('h1', '', formal() ? '응답이 제출되었습니다. 감사합니다.' : '제출했어요. 참여해 줘서 고마워요!'); h.tabIndex = -1;
+    d.append(h, el('p', '', formal() ? '보내 주신 문제는 검토를 거쳐 일부만 과제로 선정됩니다. 다른 문제가 있으시면 기관 정보를 다시 적지 않고 이어서 보내실 수 있습니다.'
+      : '적어 준 내용은 기업 문제를 고르고 프로젝트 팀을 꾸릴 때 참고할게요. 이제 창을 닫아도 돼요.'));
+    if (formal()) {
+      var b = el('button', 'btn', '다른 문제 하나 더 적기');
+      b.onclick = function () {
+        var keep = {}; ['orgName', 'orgType', 'orgType_etc', 'consent', 'name', 'position', 'career', 'phone', 'email'].forEach(function (k) { if (a[k] !== undefined) keep[k] = a[k]; });
+        a = keep; token = uid(); step = 0; reached = 0; render();
+      };
+      d.append(b);
+    }
+    v.append(d); app.append(v); top(); h.focus({ preventScroll: true });
+  }
+
+  BOOT.type ? intro(BOOT.type) : pick();
+})();
+</script>
+</body>
+</html>
