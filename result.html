@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>AI활용 수요조사 결과</title>
 <meta property="og:title" content="AI활용 수요조사 결과">
-<meta property="og:description" content="경운대학교 AI활용 수요조사 통계입니다.">
+<meta property="og:description" content="경운대학교 AI활용 수요조사 결과입니다.">
 <base target="_blank">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -86,6 +86,18 @@ section.b>p{color:var(--sub);margin-top:6px}
 .lv p{font-size:15px;color:var(--sub)}
 .none{color:var(--sub);background:var(--card);border:1px dashed #aab5c4;border-radius:14px;padding:22px;margin-top:20px}
 .more{margin-top:14px}
+/* 주관식 응답 */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px}
+.pick .btn{gap:7px;font-size:15px}
+.pick .btn::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pick .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.find{flex:0 1 260px;min-height:42px;border:1px solid #8f9bad;border-radius:10px;padding:0 14px;background:var(--card);min-width:0}
+.cnt{margin-top:18px;color:var(--sub);font-size:15px}
+.ans{list-style:none;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 26px}
+.ans li{padding:16px 0}.ans li+li{border-top:1px solid var(--track)}
+.ans p{font-size:16.5px;white-space:pre-wrap;max-width:46em}
+.ans small{display:block;margin-top:5px;color:var(--sub);font-size:14px}
 .foot{padding:52px 0 60px;color:var(--sub);font-size:14.5px}
 .state{padding:90px 24px;text-align:center;color:var(--sub)}
 @media(max-width:820px){
@@ -95,6 +107,7 @@ section.b>p{color:var(--sub);margin-top:6px}
  .big b{font-size:60px}.big span{font-size:18px}.side dl{gap:8px 18px;margin-bottom:18px}.side dd{font-size:17px}.cols{height:60px;gap:2px}
  :root{--gap:42px}.top .btn{min-height:40px;padding:0 12px;font-size:14px}.top .wrap{gap:8px}.top small{font-size:13px;margin-right:auto}
  .fly{padding:12px 12px}.fr{grid-template-columns:1fr 84px 1fr}.fr .n{font-size:13.5px;padding:4px}.fr.h{font-size:13px}.bar{gap:5px;font-size:14px}.bar span{display:none}
+ .ans{padding:2px 16px}.find{flex:1 1 100%}
  .grid{grid-template-columns:1fr}.lv{grid-template-columns:1fr;gap:10px}
  section.b{padding-top:42px}.p{grid-template-columns:1fr}.p .who b{display:inline;margin-right:8px}
 }
@@ -194,6 +207,31 @@ function api(url, body) {
   }
   function grid() { var g = el('div', 'grid'); for (var i = 0; i < arguments.length; i++) g.append(arguments[i]); return g; }
 
+  /* 주관식 문항별 응답: 문항을 고르고 낱말로 찾기. 새로고침해도 고른 문항을 유지 */
+  var sel = '', word = '', LIM = 20;
+  function texts() {
+    var s = sec('주관식 응답', '문항을 고르면 적어 준 내용을 최근 순으로 볼 수 있습니다.'), all = [], pick = el('div', 'pick'), find = el('input', 'find'), out = el('div'), lim = LIM;
+    ['org', 'student'].forEach(function (t) { ((D.texts || {})[t] || []).forEach(function (q) { all.push({ k: t + q.item, t: t, q: q }); }); });
+    if (!all.some(function (x) { return x.q.list.length; })) return add(s, el('p', 'none', '아직 주관식 응답이 없습니다.'));
+    if (!all.some(function (x) { return x.k === sel; })) sel = all.filter(function (x) { return x.q.list.length; })[0].k;
+    all.forEach(function (x) {
+      var b = el('button', 'btn c-' + (x.t === 'org' ? 'o' : 's'), (x.t === 'org' ? '기관: ' : '학생: ') + x.q.item + ' ' + x.q.list.length); b.type = 'button';
+      x.b = b; b.onclick = function () { sel = x.k; lim = LIM; show(); }; pick.append(b);
+    });
+    find.type = 'search'; find.placeholder = '낱말로 찾기'; find.setAttribute('aria-label', '주관식 응답에서 낱말로 찾기'); find.value = word;
+    find.oninput = function () { word = find.value; lim = LIM; show(); };
+    function show() {
+      var x = all.filter(function (y) { return y.k === sel; })[0], w = word.trim().toLowerCase(), u = x.t === 'org' ? '건' : '명';
+      all.forEach(function (y) { y.b.setAttribute('aria-pressed', y === x); });
+      var hit = x.q.list.filter(function (r) { return !w || (r.t + ' ' + r.a).toLowerCase().indexOf(w) >= 0; }), ul = el('ul', 'ans');
+      out.textContent = ''; var c = el('p', 'cnt', w ? '‘' + word.trim() + '’ 포함 ' + hit.length + u : '응답 ' + hit.length + u); c.setAttribute('role', 'status'); out.append(c);
+      hit.slice(0, lim).forEach(function (r) { ul.append(add(el('li'), el('p', '', r.t), el('small', '', [r.a.split('; ').join(', '), Number(r.d.slice(5, 7)) + '월 ' + Number(r.d.slice(8)) + '일'].filter(Boolean).join(' / ')))); });
+      if (hit.length) out.append(ul);
+      if (hit.length > lim) { var m = el('button', 'btn more', '나머지 ' + (hit.length - lim) + u + ' 모두 보기'); m.type = 'button'; m.onclick = function () { lim = 1e9; show(); }; out.append(m); }
+    }
+    show(); return add(s, add(el('div', 'tools'), pick, find), out);
+  }
+
   function draw() {
     app.textContent = '';
     document.getElementById('now').textContent = D.now + ' 기준';
@@ -220,7 +258,9 @@ function api(url, body) {
     else ss.append(el('p', 'none', '아직 학생 응답이 없습니다.'));
     app.append(ss);
 
-    app.append(add(el('footer', 'foot'), el('div', 'wrap', '비율은 해당 설문의 전체 응답 수를 기준으로 계산합니다. 계열별 비중은 계열을 정한 응답만, 문제 유형은 4번에 답한 응답만 기준입니다. 기관명, 문제 내용, 연락처는 공개하지 않습니다.')));
+    app.append(texts());
+
+    app.append(add(el('footer', 'foot'), el('div', 'wrap', '비율은 해당 설문의 전체 응답 수를 기준으로 계산합니다. 계열별 비중은 계열을 정한 응답만, 문제 유형은 4번에 답한 응답만 기준입니다. 기관명, 학과, 연락처는 공개하지 않습니다.')));
   }
 
   function load() {
