@@ -79,22 +79,31 @@ dialog::backdrop{background:rgba(16,24,40,.55)}
 .dh{display:flex;align-items:center;gap:8px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
 .dh b{margin-right:auto;font-size:17px}
 .db{padding:6px 22px 22px}.db div{padding:12px 0;border-bottom:1px solid var(--track)}.db dt{font-size:14px;color:var(--sub)}.db dd{white-space:pre-wrap;font-weight:560}
+.pv{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-y:auto;max-height:calc(100vh - 110px);position:sticky;top:66px}
+.pl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--track);background:none;padding:11px 16px;cursor:pointer}
+.pl button:hover{background:#f3f7ff}.pl button[aria-current=true]{background:var(--c);color:#fff}.pl b{display:block;font-weight:680}.pl small{font-size:13.5px;opacity:.85}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ph{padding:22px 24px;background:var(--cd);color:#fff}.ph h2{margin:0;font-size:26px}.ph dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;margin-top:16px}
+.ph dt{font-size:13.5px;opacity:.85}.ph dd{font-weight:680;font-size:16.5px;color:var(--cl);user-select:text}
+.pp h3{margin:22px 24px 0;font-size:18px;color:var(--c)}.pn{display:flex;align-items:center;gap:8px;margin-bottom:12px}.pn span{margin-right:auto;font-weight:640}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;z-index:20}
 @media(max-width:820px){
  .wrap{padding-left:16px;padding-right:16px}.top h1{width:100%}.top small{margin-right:auto}
  .hero{grid-template-columns:1fr;padding:22px 20px}.hero .big{font-size:54px}.hero dl{grid-template-columns:1fr 1fr}
  .grid{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.two{columns:1}.card{padding:18px}
  .tools select{flex:1 1 40%}.tools input{flex:1 1 100%}.ax span:nth-child(even){visibility:hidden}
+ .pv{grid-template-columns:1fr}.pl{position:relative;top:0;max-height:230px}.pn{flex-wrap:wrap}.pn span{width:100%}
  .list thead{display:none}.list tr{display:block;padding:12px 16px;border-bottom:1px solid var(--line)}.list td{display:block;border:0;padding:2px 0;min-width:0!important}
  .list td[data-l]:not(:empty)::before{content:attr(data-l) " ";color:var(--sub);font-size:13px;margin-right:4px}.list td:empty{display:none}
 }
-@media print{.top .btn,nav,.tools,.noprint{display:none!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}@page{size:A4;margin:14mm}}
+@media print{.top .btn,nav,.tools,.noprint,.pl{display:none!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.pp .db div{break-inside:avoid}.pv{display:block}@page{size:A4;margin:14mm}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><h1>AI활용 수요조사 관리자</h1><small id="now" role="status"></small>
 <button class="btn pri" id="xl" hidden>엑셀 내려받기</button><button class="btn" id="re" hidden>새로고침</button><button class="btn" id="out" hidden>나가기</button></div></header>
-<nav id="nav" aria-label="관리자 메뉴" hidden><div class="wrap"><a href="#overview">결과 한눈에</a><a href="#status">응답 현황</a><a href="#list">응답 결과</a><a href="#problems">문제별 정리</a></div></nav>
+<nav id="nav" aria-label="관리자 메뉴" hidden><div class="wrap"><a href="#overview">결과 한눈에</a><a href="#status">응답 현황</a><a href="#person">개인별 보기</a><a href="#list">응답 결과</a><a href="#problems">문제별 정리</a></div></nav>
 <main class="wrap" id="app"></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="close">닫기</button></div><dl class="db" id="db"></dl></dialog>
 <div id="toast" role="status" hidden></div>
@@ -243,7 +252,7 @@ function api(url, body) {
   return fetch(url, o).then(function (r) { if (!r.ok) throw new Error(''); return r.json(); })
     .then(function (d) { clearTimeout(t); return d; }, function (e) { clearTimeout(t); throw e; });
 }
-var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZXvzbnmPx_IOOE9XSYBMtvyKNc0eSiKkma2VvGq_qbmuxylA/exec';
+var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZXvzbnmPx_IOOE9XSYBMtvyKNc0eSiKkma2VvGq_qbmuxylA/exec', CONTACT_URL = 'https://script.google.com/macros/s/AKfycbxTpcp993XPEKLXECfodv2jrWw4JCS7jmUhOBEHZZnTVK5391SzpRhUAwCtOA6FTWdAXQ/exec';
 (function () {
   var $ = function (i) { return document.getElementById(i); }, app = $('app'), D, code = '', G = 'org';
   var F = { org: {}, student: {} }, word = '', shown = [], at = 0;
@@ -254,10 +263,10 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
   function parts(v) { return String(v == null ? '' : v).split('; ').filter(Boolean); }
   function has(r, c, v) { return parts(r[c]).indexOf(v) >= 0; }
   function toast(m) { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { $('toast').hidden = true; }, 2600); }
-  /* 설문 문항 정의(SURVEYS)에서 시트 열과 보기를 그대로 가져옵니다. 연락처 문항은 제외 */
+  /* 설문 문항 정의(SURVEYS)에서 시트 열과 보기를 그대로 가져옵니다. 연락처 문항도 포함 */
   function fields(g) {
     var out = [];
-    SURVEYS[g].questions.forEach(function (q, i) { q.fields.forEach(function (f) { if (!f.pii) out.push({ no: i + 1, col: f.col, f: f, title: f.kind === 'text' || f === q.fields[0] ? q.title : f.label || f.col }); }); });
+    SURVEYS[g].questions.forEach(function (q, i) { q.fields.forEach(function (f) { out.push({ no: i + 1, col: f.col, f: f, title: f.k === 'consent' ? '개인정보 수집·이용 동의' : f.pii ? f.col : f.kind === 'text' || f === q.fields[0] ? q.title : f.label || f.col }); }); });
     return out;
   }
   function options(g, col) {
@@ -317,6 +326,8 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
   }
   function bars2(t, n) { return t.map(function (x) { return '<div class="r"><div><span>' + esc(x[0]) + '</span><span><b>' + pct(x[1], n) + '%</b> ' + x[1] + '명</span></div><div class="t"><i style="width:' + x[1] / n * 100 + '%"></i></div></div>'; }).join(''); }
 
+  function people(l, cs) { var s = {}; l.forEach(function (r) { var v = cs.map(function (c) { return r[c]; }).filter(Boolean).join(' '); if (v) s['_' + v] = 1; }); return Object.keys(s).map(function (k) { return esc(k.slice(1)); }).join('<br>'); }
+
   function status() {
     var end = new Date(D.today + 'T00:00:00Z');
     function trend(g) {
@@ -334,31 +345,65 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
       '<section class="card o"><h3>기관 유형</h3>' + bars(counts('org', D.org, '기관 유형'), D.org.length, '건') + '</section><section class="card s"><h3>학년</h3>' + bars(counts('student', D.student, '학년'), D.student.length, '명', true) + '</section>' +
       '<section class="card s wide"><h3>학과</h3><div class="two">' + bars2(tally(D.student, '학과'), D.student.length) + '</div></section>' +
       '<section class="card s wide"><h3>계열 <small>학과별 계열을 정한 응답 ' + tn + '명</small></h3>' + (tn ? bars(D.tracks.map(function (x) { return [x.name, x.n]; }), tn, '명', true) : '<p class="etc">응답 시트의 ‘학과_계열’ 탭에서 학과마다 계열을 정하면 여기에 표시됩니다.</p>') + '</section></div>' +
-      '<h2>참여 기관</h2><p class="lead">기관명 기준으로 묶었습니다.</p><div class="scroll"><table class="list"><thead><tr><th>기관명</th><th>유형</th><th>보낸 문제</th><th>문제분야</th><th>참여 방식</th><th>공개 범위</th></tr></thead><tbody>' +
-      ks.map(function (k) { var l = names[k]; function j(c) { var s = {}; l.forEach(function (r) { parts(r[c]).forEach(function (v) { s[v] = 1; }); }); return esc(Object.keys(s).join(', ')); } return '<tr><td><b>' + esc(l[0]['기관명']) + '</b></td><td data-l="유형">' + j('기관 유형') + '</td><td data-l="보낸 문제" class="k">' + l.length + '건</td><td data-l="문제분야">' + j('문제분야') + '</td><td data-l="참여 방식">' + j('참여 방식') + '</td><td data-l="공개 범위">' + j('공개 범위') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      '<h2>참여 기관</h2><p class="lead">기관명 기준으로 묶었습니다.</p><div class="scroll"><table class="list"><thead><tr><th>기관명</th><th>유형</th><th>보낸 문제</th><th>문제분야</th><th>참여 방식</th><th>공개 범위</th><th>담당자</th><th>휴대전화</th><th>이메일</th></tr></thead><tbody>' +
+      ks.map(function (k) { var l = names[k]; function j(c) { var s = {}; l.forEach(function (r) { parts(r[c]).forEach(function (v) { s[v] = 1; }); }); return esc(Object.keys(s).join(', ')); } return '<tr><td><b>' + esc(l[0]['기관명']) + '</b></td><td data-l="유형">' + j('기관 유형') + '</td><td data-l="보낸 문제" class="k">' + l.length + '건</td><td data-l="문제분야">' + j('문제분야') + '</td><td data-l="참여 방식">' + j('참여 방식') + '</td><td data-l="공개 범위">' + j('공개 범위') + '</td><td data-l="담당자">' + people(l, ['성명', '직위']) + '</td><td class="k" data-l="휴대전화">' + people(l, ['휴대전화']) + '</td><td data-l="이메일">' + people(l, ['이메일']) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }
 
   function list() {
-    app.innerHTML = '<div class="tools">' + seg() + filters() + '<input type="search" id="q" placeholder="내용, 기관명, 학과로 찾기" aria-label="응답 찾기"></div><div class="tools"><span id="cnt" role="status"></span></div><div id="tb"></div>';
+    app.innerHTML = '<div class="tools">' + seg() + filters() + '<input type="search" id="q" placeholder="내용, 기관명, 학과, 연락처로 찾기" aria-label="응답 찾기"></div><div class="tools"><span id="cnt" role="status"></span></div><div id="tb"></div>';
     $('q').value = word; $('q').oninput = function () { word = $('q').value; table(); };
     bind(list); table();
   }
   function table() {
     shown = rows(G, true).slice().reverse(); $('cnt').textContent = shown.length + UNIT[G] + '. 행을 누르면 응답 전체를 볼 수 있습니다.';
-    var c = G === 'org' ? ['기관명', '기관 유형', '문제분야', '문제 내용', '희망 결과물', '참여 방식', '공개 범위'] : ['학과', '학년', '문제분야', '불편 문제', '희망 역할', '참여 의향'];
+    var c = G === 'org' ? ['기관명', '성명', '휴대전화', '이메일', '문제분야', '문제 내용', '희망 결과물', '참여 방식', '공개 범위', '기관 유형'] : ['학과', '학년', '휴대전화', '문제분야', '불편 문제', '희망 역할', '참여 의향'];
     $('tb').innerHTML = !shown.length ? '<p class="none">조건에 맞는 응답이 없습니다.</p>' : '<div class="scroll"><table class="list"><thead><tr><th>제출시각</th>' + c.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + shown.map(function (r, i) {
-      return '<tr data-i="' + i + '"><td class="k"><button class="link" type="button">' + esc(r['제출시각'].slice(5, 16)) + '</button></td>' + c.map(function (x) { return '<td class="' + (x === MAIN[G] ? 'x' : x === '학년' ? 'k' : 'm') + '" data-l="' + x + '">' + esc(parts(r[x]).join(', ')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      return '<tr data-i="' + i + '"><td class="k"><button class="link" type="button">' + esc(r['제출시각'].slice(5, 16)) + '</button></td>' + c.map(function (x) { return '<td class="' + (x === MAIN[G] ? 'x' : x === '학년' || x === '휴대전화' ? 'k' : 'm') + '" data-l="' + x + '">' + esc(parts(r[x]).join(', ')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     $('tb').querySelectorAll('[data-i]').forEach(function (r) { r.onclick = function () { open(Number(r.dataset.i)); }; });
+  }
+  function blank(r, x) {
+    if (!x.f.pii) return '답하지 않음';
+    if (!has(r, '개인정보 동의', '동의함')) return '동의하지 않아 받지 않음';
+    return !D.contacts ? '연락처를 불러오지 못함' : fields(G).some(function (y) { return y.f.pii && r[y.col]; }) ? '답하지 않음' : '연락처 기록 없음';
+  }
+  function detail(r) {
+    var h = fields(G).map(function (x) { var v = parts(r[x.col]).join('\n'), e = r[x.col + '_기타 내용']; if (x.f.kind === 'text') v = r[x.col]; if (!v) v = blank(r, x); return '<div><dt>' + x.no + '. ' + esc(x.title) + '</dt><dd>' + esc(v) + (e ? esc(' (' + e + ')') : '') + '</dd></div>'; }).join('');
+    D.problems.filter(function (p) { return p['응답ID'] === r['응답ID']; }).forEach(function (p) { REVIEW.forEach(function (c) { if (p[c]) h += '<div><dt>검토: ' + esc(c) + '</dt><dd>' + esc(p[c]) + '</dd></div>'; }); });
+    ['문제속성', '요구역량', '역량 분류'].forEach(function (c) { if (r[c]) h += '<div><dt>분류: ' + c + '</dt><dd>' + esc(parts(r[c]).join(', ')) + '</dd></div>'; });
+    return h + '<div><dt>응답ID / 제출시각 / 응답자ID</dt><dd>' + esc([r['응답ID'], r['제출시각'], r['응답자ID']].filter(Boolean).join(' / ')) + '</dd></div>';
   }
   function open(i) {
     at = i; var r = shown[i]; if (!r) return;
-    $('dt').textContent = r[WHO[G]] || r['응답ID'];
-    var h = fields(G).map(function (x) { var v = parts(r[x.col]).join('\n'), e = r[x.col + '_기타 내용']; if (x.f.kind === 'text') v = r[x.col]; return !v ? '' : '<div><dt>' + x.no + '. ' + esc(x.title) + '</dt><dd>' + esc(v) + (e ? esc(' (' + e + ')') : '') + '</dd></div>'; }).join('');
-    D.problems.filter(function (p) { return p['응답ID'] === r['응답ID']; }).forEach(function (p) { REVIEW.forEach(function (c) { if (p[c]) h += '<div><dt>검토: ' + esc(c) + '</dt><dd>' + esc(p[c]) + '</dd></div>'; }); });
-    ['문제속성', '요구역량', '역량 분류'].forEach(function (c) { if (r[c]) h += '<div><dt>분류: ' + c + '</dt><dd>' + esc(parts(r[c]).join(', ')) + '</dd></div>'; });
-    $('db').innerHTML = h + '<div><dt>응답ID / 제출시각</dt><dd>' + esc(r['응답ID'] + ' / ' + r['제출시각']) + '</dd></div>';
+    $('dt').textContent = r[WHO[G]] || r['응답ID']; $('db').innerHTML = detail(r);
     $('prev').disabled = !i; $('next').disabled = i === shown.length - 1;
     if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0;
+  }
+  /* 개인별 보기: 응답자 한 명(응답자ID)이 보낸 응답 전체를 한 화면에. 문제를 여러 건 보냈으면 함께 보여 줍니다. */
+  var who = { org: '', student: '' }, seen = [];
+  function key(r) { return r['응답자ID'] || r['응답ID']; }
+  function person() {
+    app.innerHTML = '<div class="tools">' + seg() + filters() + '<input type="search" id="q" placeholder="이름, 기관명, 학과, 연락처로 찾기" aria-label="응답자 찾기"></div><div class="pv"><div class="pl" id="pl"></div><div id="pp"></div></div>';
+    $('q').value = word; $('q').oninput = function () { word = $('q').value; people1(); };
+    bind(person); people1();
+  }
+  function people1() {
+    var ks = {}; seen = [];
+    rows(G, true).slice().reverse().forEach(function (r) { var k = key(r); if (!ks['_' + k]) { ks['_' + k] = 1; seen.push(D[G].filter(function (y) { return key(y) === k; })); } });
+    $('pl').innerHTML = seen.map(function (l, i) { var r = l[0]; return '<button type="button" data-p="' + i + '"><b>' + esc((G === 'org' ? [r['기관명'], r['성명']] : [r['학과'], r['학년']]).filter(Boolean).join(' ') || r['응답ID']) + '</b><small>' + esc([r['제출시각'].slice(5, 16), G === 'org' ? (l.length > 1 ? '문제 ' + l.length + '건' : '') : r['휴대전화']].filter(Boolean).join(' / ')) + '</small></button>'; }).join('');
+    $('pl').hidden = !seen.length;
+    $('pl').querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { one(Number(b.dataset.p)); }; });
+    var i = seen.map(function (l) { return key(l[0]); }).indexOf(who[G]); one(i < 0 ? 0 : i);
+  }
+  function one(i) {
+    var l = seen[i]; if (!l) { $('pp').innerHTML = '<p class="none">조건에 맞는 응답자가 없습니다.</p>'; return; }
+    who[G] = key(l[0]); var r = l[0], cs = fields(G).filter(function (x) { return x.f.pii; });
+    $('pp').innerHTML = '<div class="pn noprint"><span role="status">' + (i + 1) + ' / ' + seen.length + '명</span><button class="btn" id="pb">이전 사람</button><button class="btn" id="pf">다음 사람</button><button class="btn" id="print">인쇄·PDF</button></div><article class="pp"><div class="ph"><h2>' +
+      esc((G === 'org' ? [r['기관명'], r['성명']] : [r['학과'], r['학년']]).filter(Boolean).join(' ') || r['응답ID']) + '</h2><dl>' + cs.map(function (x) { var y = l.filter(function (z) { return z[x.col]; })[0]; return '<div><dt>' + esc(x.col) + '</dt><dd>' + esc(y ? y[x.col] : blank(r, x)) + '</dd></div>'; }).join('') + '</dl></div>' +
+      l.map(function (y, n) { return (l.length > 1 ? '<h3>보낸 문제 ' + (n + 1) + '</h3>' : '') + '<dl class="db">' + detail(y) + '</dl>'; }).join('') + '</article>';
+    $('pb').disabled = !i; $('pf').disabled = i === seen.length - 1;
+    $('pb').onclick = function () { one(i - 1); }; $('pf').onclick = function () { one(i + 1); }; $('print').onclick = function () { window.print(); };
+    $('pl').querySelectorAll('[data-p]').forEach(function (b) { var c = Number(b.dataset.p) === i; b.setAttribute('aria-current', c); if (c) { var t = b.offsetTop, s = $('pl'); if (t < s.scrollTop || t + b.offsetHeight > s.scrollTop + s.clientHeight) s.scrollTop = t - 60; } });
+    if (window.scrollY > 160) window.scrollTo(0, 0);
   }
   /* 엑셀 파일(.xlsx)을 브라우저 안에서 만듭니다. 외부 서비스로 응답을 보내지 않습니다. */
   function excel() {
@@ -404,36 +449,47 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
   var REVIEW = ['문제명(정리)', '핵심어(5개 안팎)', '난이도(초급·중급·고급)', '검토 의견'];
   function problems() {
     var l = D.problems.filter(function (p) { return p['대상'] === SURVEYS[G].name; }).slice().reverse(), done = l.filter(function (p) { return p[REVIEW[0]]; }).length;
-    var c = G === 'org' ? ['기관명/학과', '문제분야', '문제 내용(원문)', '문제속성(1차)', '요구역량', '주요 부담/불편 대상자', '제공 가능 자료', '공개 범위'] : ['기관명/학과', '문제분야', '문제 내용(원문)', '주요 부담/불편 대상자'];
-    c = c.concat(REVIEW.filter(function (x) { return l.some(function (p) { return p[x]; }); }));
+    var c = D.heads.problems.filter(function (x) { return x !== '대상' && x !== '응답ID' && (REVIEW.indexOf(x) >= 0 || l.some(function (p) { return p[x]; })); });
     app.innerHTML = '<h2>문제별 정리</h2><p class="lead">응답 시트의 ‘문제별_정리’ 탭입니다. 문제명, 핵심어, 난이도, 검토 의견은 시트에서 적으면 여기에 나옵니다. 지금까지 ' + l.length + '건 가운데 ' + done + '건에 문제명을 적었습니다.</p><div class="tools">' + seg() + '</div>' +
       (!l.length ? '<p class="none">아직 적어 준 문제가 없습니다.</p>' : '<div class="scroll"><table class="list"><thead><tr>' + c.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + l.map(function (p) { return '<tr>' + c.map(function (x) { return '<td class="' + (/원문/.test(x) ? 'x' : 'm') + '" data-l="' + esc(x) + '">' + esc(parts(p[x]).join(', ')) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
     bind(problems);
   }
 
   function route() {
-    if (!D) return; var v = location.hash.slice(1), m = { overview: overview, status: status, list: list, problems: problems }; if (!m[v]) v = 'overview';
+    if (!D) return; var v = location.hash.slice(1), m = { overview: overview, status: status, list: list, person: person, problems: problems }; if (!m[v]) v = 'overview';
     document.querySelectorAll('nav a').forEach(function (a) { if (a.hash === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     m[v]();
   }
   function paint() { document.body.className = G; }
-  var _o = [overview, list, problems]; overview = function () { paint(); _o[0](); }; list = function () { paint(); _o[1](); }; problems = function () { paint(); _o[2](); };
+  var _o = [overview, list, problems, person]; person = function () { paint(); _o[3](); }; overview = function () { paint(); _o[0](); }; list = function () { paint(); _o[1](); }; problems = function () { paint(); _o[2](); };
   function bar(show) { $('nav').hidden = $('re').hidden = $('out').hidden = !show; $('xl').hidden = !show; }
   function login(err) {
     D = null; bar(false); $('now').textContent = '';
-    app.innerHTML = '<form class="card login"><h2>접속 코드</h2><p>코드를 입력하면 개별 응답까지 볼 수 있습니다.</p><label for="pw">접속 코드</label><input type="password" id="pw" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button class="btn pri" id="go">들어가기</button>' + (err ? '<p class="err" role="alert">' + esc(err) + '</p>' : '') + '</form>';
+    app.innerHTML = '<form class="card login"><h2>접속 코드</h2><p>코드를 입력하면 연락처를 포함한 응답 전체를 볼 수 있습니다.</p><label for="pw">접속 코드</label><input type="password" id="pw" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button class="btn pri" id="go">들어가기</button>' + (err ? '<p class="err" role="alert">' + esc(err) + '</p>' : '') + '</form>';
     app.firstChild.onsubmit = function (e) { e.preventDefault(); code = $('pw').value.trim(); $('go').disabled = true; $('go').textContent = '확인하는 중'; load(); };
     $('pw').focus();
   }
   function load() {
     $('re').disabled = true;
     api(ADMIN_URL, { code: code }).then(function (d) {
-      $('re').disabled = false;
-      if (!d.ok) { try { sessionStorage.removeItem('kwu_admin'); } catch (e) {} return login(d.error); }
-      D = d; try { sessionStorage.setItem('kwu_admin', code); } catch (e) {}
-      $('now').textContent = D.now + ' 기준'; 
-      bar(true); route();
+      if (!d.ok) { $('re').disabled = false; try { sessionStorage.removeItem('kwu_admin'); } catch (e) {} return login(d.error); }
+      return api(CONTACT_URL, { admin: true, code: code }).then(function (c) { join(d, c && c.ok ? c : null); }, function () { join(d, null); }).then(function () { show(d); });
     }, function () { $('re').disabled = false; var m = '응답을 불러오지 못했습니다. 잠시 뒤에 다시 시도해 주세요.'; if (D) toast(m); else login(m); });
+  }
+  /* 연락처는 다른 시트에 저장되므로 응답ID로 이어 붙입니다. */
+  function join(d, c) {
+    d.contacts = !!c; d.extra = 0;
+    ['org', 'student'].forEach(function (g) {
+      var cols = fields(g).filter(function (x) { return x.f.pii; }).map(function (x) { return x.col; }), by = {};
+      if (c) c[g].forEach(function (r) { by[r['응답ID']] = r; });
+      d[g].forEach(function (r) { var k = by[r['응답ID']] || {}; delete by[r['응답ID']]; cols.forEach(function (x) { r[x] = k[x] || ''; }); });
+      d.extra += Object.keys(by).length; d.heads[g] = d.heads[g].concat(cols);
+    });
+  }
+  function show(d) {
+      $('re').disabled = false; D = d; try { sessionStorage.setItem('kwu_admin', code); } catch (e) {}
+      $('now').textContent = D.now + ' 기준' + (D.contacts ? (D.extra ? '. 응답 없이 연락처만 남은 자료 ' + D.extra + '건은 연락처 시트에 있습니다.' : '') : '. 연락처를 불러오지 못했습니다. 새로고침을 눌러 주세요.');
+      $('xl').disabled = !D.contacts; bar(true); route();
   }
   $('xl').onclick = function () {
     var a = document.createElement('a'); a.href = URL.createObjectURL(excel()); a.download = '경운대 AI활용 수요조사_응답_' + D.today.replace(/-/g, '') + '.xlsx'; a.click();
