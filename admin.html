@@ -93,7 +93,7 @@ dialog::backdrop{background:rgba(16,24,40,.55)}
 </head>
 <body>
 <header class="top"><div class="wrap"><h1>AI활용 수요조사 관리자</h1><small id="now" role="status"></small>
-<a class="btn" id="sheet" target="_blank" rel="noopener" hidden>응답 시트 열기</a><button class="btn" id="re" hidden>새로고침</button><button class="btn" id="out" hidden>나가기</button></div></header>
+<button class="btn pri" id="xl" hidden>엑셀 내려받기</button><button class="btn" id="re" hidden>새로고침</button><button class="btn" id="out" hidden>나가기</button></div></header>
 <nav id="nav" aria-label="관리자 메뉴" hidden><div class="wrap"><a href="#overview">결과 한눈에</a><a href="#status">응답 현황</a><a href="#list">응답 결과</a><a href="#problems">문제별 정리</a></div></nav>
 <main class="wrap" id="app"></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button class="btn" id="prev">이전</button><button class="btn" id="next">다음</button><button class="btn" id="close">닫기</button></div><dl class="db" id="db"></dl></dialog>
@@ -339,10 +339,8 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
   }
 
   function list() {
-    app.innerHTML = '<div class="tools">' + seg() + filters() + '<input type="search" id="q" placeholder="내용, 기관명, 학과로 찾기" aria-label="응답 찾기"></div><div class="tools"><span id="cnt" role="status"></span><span class="sp"></span><button class="btn" id="csv">CSV 내려받기</button><button class="btn" id="copy">표 복사</button></div><div id="tb"></div>';
+    app.innerHTML = '<div class="tools">' + seg() + filters() + '<input type="search" id="q" placeholder="내용, 기관명, 학과로 찾기" aria-label="응답 찾기"></div><div class="tools"><span id="cnt" role="status"></span></div><div id="tb"></div>';
     $('q').value = word; $('q').oninput = function () { word = $('q').value; table(); };
-    $('csv').onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + sheet(',')], { type: 'text/csv' })); a.download = 'AI활용 수요조사_' + (G === 'org' ? '기관' : '학생') + ' 응답_' + D.today.replace(/-/g, '') + '.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
-    $('copy').onclick = function () { navigator.clipboard.writeText(sheet('\t')).then(function () { toast('표를 복사했습니다. 엑셀이나 시트에 붙여 넣으세요.'); }, function () { toast('복사하지 못했습니다. CSV 내려받기를 이용해 주세요.'); }); };
     bind(list); table();
   }
   function table() {
@@ -362,10 +360,45 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
     $('prev').disabled = !i; $('next').disabled = i === shown.length - 1;
     if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0;
   }
-  function sheet(sep) {
-    var h = D.heads[G];
-    function cell(v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; if (sep === '\t') return v.replace(/\s+/g, ' '); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-    return [h].concat(shown.map(function (r) { return h.map(function (c) { return r[c]; }); })).map(function (l) { return l.map(cell).join(sep); }).join('\r\n');
+  /* 엑셀 파일(.xlsx)을 브라우저 안에서 만듭니다. 외부 서비스로 응답을 보내지 않습니다. */
+  function excel() {
+    function col(i) { var s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }
+    function x(v) { return esc(String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')); }
+    var sum = [['대상', '문항', '보기', '응답 수', '비율(%)']];
+    ['org', 'student'].forEach(function (g) {
+      fields(g).forEach(function (f) { if (f.f.kind === 'choice' || f.col === '학과') (f.col === '학과' ? tally(D[g], f.col) : counts(g, D[g], f.col)).forEach(function (c) { sum.push([g === 'org' ? '기관' : '학생', f.col, c[0], c[1], D[g].length ? Math.round(c[1] / D[g].length * 1000) / 10 : 0]); }); });
+    });
+    function grid(k) { return [D.heads[k]].concat(D[k].map(function (r) { return D.heads[k].map(function (h) { return r[h]; }); })); }
+    var tabs = [['기관 응답', grid('org')], ['학생 응답', grid('student')], ['문제별 정리', grid('problems')], ['문항별 집계', sum]];
+    var H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = 'http://schemas.openxmlformats.org/', S = M + 'spreadsheetml/2006/main', R = M + 'officeDocument/2006/relationships', P = M + 'package/2006/', CT = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    var files = tabs.map(function (t, i) {
+      var rows = t[1], n = rows[0].length;
+      return ['xl/worksheets/sheet' + (i + 1) + '.xml', H + '<worksheet xmlns="' + S + '"><sheetViews><sheetView workbookViewId="0"' + (i ? '' : ' tabSelected="1"') + '><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+        rows[0].map(function (h, c) { return '<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + (/^(문제 내용|불편 문제)/.test(h) ? 60 : h === '보기' ? 48 : /수$|비율|학년|대상$/.test(h) ? 12 : 22) + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' +
+        rows.map(function (r, y) { return '<row r="' + (y + 1) + '">' + r.map(function (v, c) {
+          var a = '<c r="' + col(c) + (y + 1) + '" s="' + (y ? 2 : 1) + '"'; if (v === '' || v == null) return a + '/>';
+          return typeof v === 'number' ? a + '><v>' + v + '</v></c>' : a + ' t="inlineStr"><is><t xml:space="preserve">' + x(v) + '</t></is></c>'; }).join('') + '</row>'; }).join('') +
+        '</sheetData><autoFilter ref="A1:' + col(n - 1) + rows.length + '"/></worksheet>'];
+    });
+    files.unshift(
+      ['[Content_Types].xml', H + '<Types xmlns="' + P + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' + CT + 'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="' + CT + 'styles+xml"/>' + tabs.map(function (t, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="' + CT + 'worksheet+xml"/>'; }).join('') + '</Types>'],
+      ['_rels/.rels', H + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + R + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml', H + '<workbook xmlns="' + S + '" xmlns:r="' + R + '"><sheets>' + tabs.map(function (t, i) { return '<sheet name="' + t[0] + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels', H + '<Relationships xmlns="' + P + 'relationships">' + tabs.map(function (t, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + R + '/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') + '<Relationship Id="rId9" Type="' + R + '/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml', H + '<styleSheet xmlns="' + S + '"><fonts count="2"><font><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF12307F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>']);
+    return zip(files);
+  }
+  function zip(files) {
+    var T = [], out = [], dir = [], pos = 0, size = 0, enc = new TextEncoder();
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+    function le(l) { var b = []; l.forEach(function (p) { for (var i = 0; i < p[1]; i++) b.push(Math.floor(p[0] / Math.pow(256, i)) & 255); }); return new Uint8Array(b); }
+    files.forEach(function (f) {
+      var name = enc.encode(f[0]), d = enc.encode(f[1]), c = 0xffffffff; for (var i = 0; i < d.length; i++) c = T[(c ^ d[i]) & 255] ^ (c >>> 8); c = (c ^ 0xffffffff) >>> 0;
+      var com = [[20, 2], [0x800, 2], [0, 2], [0, 2], [33, 2], [c, 4], [d.length, 4], [d.length, 4], [name.length, 2], [0, 2]];
+      var a = le([[0x04034b50, 4]].concat(com)), b = le([[0x02014b50, 4], [20, 2]].concat(com, [[0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]]));
+      out.push(a, name, d); dir.push(b, name); pos += a.length + name.length + d.length; size += b.length + name.length;
+    });
+    return new Blob(out.concat(dir, [le([[0x06054b50, 4], [0, 2], [0, 2], [files.length, 2], [files.length, 2], [size, 4], [pos, 4], [0, 2]])]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
 
   var REVIEW = ['문제명(정리)', '핵심어(5개 안팎)', '난이도(초급·중급·고급)', '검토 의견'];
@@ -385,7 +418,7 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
   }
   function paint() { document.body.className = G; }
   var _o = [overview, list, problems]; overview = function () { paint(); _o[0](); }; list = function () { paint(); _o[1](); }; problems = function () { paint(); _o[2](); };
-  function bar(show) { $('nav').hidden = $('re').hidden = $('out').hidden = !show; $('sheet').hidden = !(show && D && D.sheetUrl); }
+  function bar(show) { $('nav').hidden = $('re').hidden = $('out').hidden = !show; $('xl').hidden = !show; }
   function login(err) {
     D = null; bar(false); $('now').textContent = '';
     app.innerHTML = '<form class="card login"><h2>접속 코드</h2><p>코드를 입력하면 개별 응답까지 볼 수 있습니다.</p><label for="pw">접속 코드</label><input type="password" id="pw" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><button class="btn pri" id="go">들어가기</button>' + (err ? '<p class="err" role="alert">' + esc(err) + '</p>' : '') + '</form>';
@@ -398,10 +431,14 @@ var ADMIN_URL = 'https://script.google.com/macros/s/AKfycbz-isVE72UsthGbV2Eq_wZX
       $('re').disabled = false;
       if (!d.ok) { try { sessionStorage.removeItem('kwu_admin'); } catch (e) {} return login(d.error); }
       D = d; try { sessionStorage.setItem('kwu_admin', code); } catch (e) {}
-      $('now').textContent = D.now + ' 기준'; if (/^https:\/\/docs\.google\.com\//.test(D.sheetUrl)) $('sheet').href = D.sheetUrl; else D.sheetUrl = '';
+      $('now').textContent = D.now + ' 기준'; 
       bar(true); route();
     }, function () { $('re').disabled = false; var m = '응답을 불러오지 못했습니다. 잠시 뒤에 다시 시도해 주세요.'; if (D) toast(m); else login(m); });
   }
+  $('xl').onclick = function () {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(excel()); a.download = '경운대 AI활용 수요조사_응답_' + D.today.replace(/-/g, '') + '.xlsx'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); toast('기관 ' + D.org.length + '건, 학생 ' + D.student.length + '명의 응답을 엑셀 파일로 내려받습니다.');
+  };
   $('re').onclick = load; $('out').onclick = function () { try { sessionStorage.removeItem('kwu_admin'); } catch (e) {} code = ''; login(); };
   $('close').onclick = function () { $('dlg').close(); }; $('prev').onclick = function () { open(at - 1); }; $('next').onclick = function () { open(at + 1); };
   $('dlg').onclick = function (e) { if (e.target === $('dlg')) $('dlg').close(); };
